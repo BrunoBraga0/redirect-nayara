@@ -5,6 +5,6 @@ export default function handler(req, res) {
 
   return res.redirect(
     302,
-    "https://t.me/nayaraavigas_bot"
+    "https://redirects.orionbot.space/b/nayaravigaas"
   );
 }
