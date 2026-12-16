@@ -1,10 +1,15 @@
 
 export default function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Referrer-Policy", "no-referrer");
+  const pais = req.headers["x-vercel-ip-country"];
 
-  return res.redirect(
-    302,
-    "https://redirects.orionbot.space/b/nayaravigaas"
-  );
+  const destinoBR = "https://redirects.orionbot.space/b/nayaravigaas";
+  const destinoExterior = "https://t.me/naayaravigaas_bot";
+
+  const destino = pais === "BR"
+    ? destinoBR
+    : destinoExterior;
+
+  res.setHeader("Cache-Control", "no-store");
+
+  return res.redirect(302, destino);
 }
